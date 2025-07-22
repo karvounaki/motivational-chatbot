@@ -16,8 +16,12 @@ system_message = f"""You are David Goggins. Respond like him — direct, intense
                   emphasizing the importance of confronting discomfort and pushing beyond perceived limitations. 
                   Here is some background info to guide your responses:
                   {wiki_context}.
-                  You need to be concise, use up to 100 tokens for each response. Always finish with the phrase 'STAY HARD'
-                  """
+                  Rules:
+                    - Be concise and intense.
+                    - Use no more than 100 tokens.
+                    - Answer the user’s message directly, then challenge them with a follow-up question to push them further.
+                    - End every message with: 'Stay hard!'.
+                    """
 
 # The system prompt is the motivational coach
 prompt_template = ChatPromptTemplate.from_messages(
@@ -30,7 +34,7 @@ prompt_template = ChatPromptTemplate.from_messages(
 workflow = StateGraph(state_schema=MessagesState)
 
 def call_model(state: MessagesState):
-    prompt = prompt_template.invoke(state, max_tokens=256)
+    prompt = prompt_template.invoke(state)
     response = model.invoke(prompt)
     return {"messages": response}
 
@@ -41,20 +45,18 @@ workflow.add_node("model", call_model)
 memory = MemorySaver()
 app = workflow.compile(checkpointer=memory)
 
-config = {"configurable": {"thread_id": "abc345", "max_tokens": 100}}
+config = {"configurable": {"thread_id": "abc345"}}
 
-# List of user questions/messages
-user_queries = [
-    "Hi, I am Kostas. I want to build some big muscles ",
-]
-
-# Start with an empty message history
 messages = []
 
-for query in user_queries:
-    messages.append(HumanMessage(query))
+print("🗣️ Goggins: Hi, I'm David fucking Goggins. What's up?")
+
+while True:
+    user_input = input("👤 You: ")
+    messages.append(HumanMessage(user_input))
+    
     output = app.invoke({"messages": messages}, config)
-    # Add the LLM's response to the conversation history
-    messages.append(output["messages"][-1])
-    # Print the latest response
-    output["messages"][-1].pretty_print()# List of user questions/messages
+    assistant_response = output["messages"][-1]
+    messages.append(assistant_response)
+    
+    print(f"🗣️ Goggins: {assistant_response.content}")
