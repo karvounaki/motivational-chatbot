@@ -1,0 +1,46 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Goggins Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Motivational boost: Make that logo stand out! */
+        img[alt="Stay Hard Logo"] {
+            height: 200px !important;
+        }
+    </style>
+    
+</head>
+<body>
+    <div style="text-align: center; margin-top: 20px;">
+        <img src="/static/logo.png" alt="Stay Hard Logo" style="height: 80px;">
+        <h1 style="margin: 0; font-family: sans-serif;">Chat with David</h1>
+    </div>
+
+    <div id="chat">
+    <h4> David Goggins is an American motivational speaker, author, and retired Navy SEAL. 
+        He is also an ultramarathon runner, ultra-distance cyclist, triathlete, public speaker 
+        and the author of two memoirs. He is here to tell you the hard truth and help you become the best you can be. </h4>
+    <div id="chat">
+        {% for entry in chat_log %}
+            {% if entry.user %}
+                <p><strong>You:</strong> {{ entry.user }}</p>
+            {% endif %}
+            <p><strong>Goggins:</strong> {{ entry.bot }}</p>
+        {% endfor %}
+    </div>
+    
+    <form method="post">
+        <input type="text" name="user_input" autofocus required placeholder="Ask Goggins something..." />
+        <button type="submit">Send</button>
+    </form>
+    <div style="height: 30px;"></div>
+    <form method="get" action="/">
+        <button type="submit">🔁 Start Over</button>
+    </form>
+    <footer style="text-align: center; margin-top: 40px; font-size: 0.75rem; color: #888;">
+        ⚠️ Disclaimer: You are not actually speaking to David Goggins. This is an AI persona designed to respond in his style for motivational purposes.
+    </footer>
+</body>
+</html>

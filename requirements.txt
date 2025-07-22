@@ -3,3 +3,9 @@ langchain-core
 langchain[groq]
 beautifulsoup4
 langchain_community
+fastapi
+uvicorn
+jinja2
+requests
+python-multipart
+itsdangerous
