@@ -1,0 +1,5 @@
+langgraph>0.2.27
+langchain-core
+langchain[groq]
+beautifulsoup4
+langchain_community
