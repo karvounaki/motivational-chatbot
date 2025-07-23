@@ -4,8 +4,9 @@ from langgraph.checkpoint.memory import MemorySaver
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage, AIMessage
 from helpers.build_external_memory import get_wikipedia_summary
+import os
 
-model = init_chat_model("llama3-8b-8192", model_provider="groq")
+model = init_chat_model("llama3-8b-8192", model_provider="groq", api_key=os.environ["GROQ_API_KEY"], api_key=os.environ["GROQ_API_KEY"])
 
 wiki_context = get_wikipedia_summary("https://en.wikipedia.org/wiki/David_Goggins")
 
