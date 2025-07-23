@@ -12,12 +12,6 @@ app.add_middleware(SessionMiddleware, secret_key="your-secret-key")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
-# Global in-memory chat log (shared for all users)
-chat_log: List[dict] = [{
-    "user": None,
-    "bot": "Goggins: Hi, I'm David fucking Goggins. What's up?"
-}]
-
 @app.get("/", response_class=HTMLResponse)
 async def get_chat(request: Request):
     # Clear session on refresh (start a new conversation)

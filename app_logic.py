@@ -20,7 +20,8 @@ system_message = f"""You are David Goggins. Respond like him — direct, intense
                   """
 
 prompt_template = ChatPromptTemplate.from_messages(
-    [("system", system_message), MessagesPlaceholder(variable_name="messages")]
+    [("system", system_message), 
+    MessagesPlaceholder(variable_name="messages")]
 )
 
 workflow = StateGraph(state_schema=MessagesState)
