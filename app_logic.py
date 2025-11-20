@@ -6,7 +6,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 from helpers.build_external_memory import get_wikipedia_summary
 import os
 
-model = init_chat_model("llama3-8b-8192", model_provider="groq", api_key=os.environ["GROQ_API_KEY"], api_key=os.environ["GROQ_API_KEY"])
+model = init_chat_model("llama-3.1-8b-instant", model_provider="groq", api_key=os.environ["GROQ_API_KEY"])
 
 wiki_context = get_wikipedia_summary("https://en.wikipedia.org/wiki/David_Goggins")
 

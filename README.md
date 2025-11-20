@@ -22,7 +22,7 @@ Build and Run the Docker Image
 bash
 Copy code
 # Build image
-c
+docker build -t motivational-chatbot .
 
 # Run container
 docker run -p 8000:8000 motivational-chatbot
